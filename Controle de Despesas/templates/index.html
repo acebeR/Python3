@@ -4,15 +4,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Meu Financeiro</title>
+
+    <!-- CSS principal -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- CSS do cadastro -->
+    <link rel="stylesheet"
+          href="{{ url_for('cadastro.static', filename='style.css') }}">
 </head>
+
 <body>
 
-    <h1>Meu Financeiro</h1>
+    <div class="container">
 
-    <h2>Controle de Despesas Pessoais</h2>
+        <h1>Meu Financeiro</h1>
 
-    <p>Bem-vindo ao seu primeiro projeto em Python!</p>
+        <p class="subtitulo">
+            Controle de despesas pessoais
+        </p>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Receitas</h3>
+                <p class="valor receita">
+                    R$ {{ "%.2f"|format(receitas) }}
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Despesas</h3>
+                <p class="valor despesa">
+                    R$ {{ "%.2f"|format(despesas) }}
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Saldo disponível</h3>
+                <p class="valor saldo">
+                    R$ {{ "%.2f"|format(saldo) }}
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Chamando o HTML do cadastro -->
+        {% include "cadastro.html" %}
+
+    </div>
 
 </body>
 </html>

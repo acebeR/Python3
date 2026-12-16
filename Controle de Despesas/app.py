@@ -1,15 +1,21 @@
-
 from flask import Flask, render_template
+from CRUD.Cadastro.cadastro import cadastro_bp
 
-# Criando nossa aplicação
 app = Flask(__name__)
 
-# Rota principal do site
+app.register_blueprint(cadastro_bp)
+
 @app.route("/")
 def inicio():
-    return render_template("index.html")
 
+    receitas = 5000
+    despesas = 1850
+    saldo = receitas - despesas
 
-# Inicializando o servidor
+    return render_template("index.html",
+                           receitas=receitas,
+                           despesas=despesas,
+                           saldo=saldo)
+
 if __name__ == "__main__":
     app.run(debug=True)
