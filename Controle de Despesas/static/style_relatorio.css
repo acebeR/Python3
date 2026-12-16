@@ -1,0 +1,15 @@
+.btn-relatorio {
+    display: inline-block;
+    margin: 15px 0 25px;
+    padding: 12px 20px;
+    background: #263b52;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-relatorio:hover {
+    background: #1b2d40;
+}

@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Relatório de Acerto de Contas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+            padding: 30px;
+            color: #263548;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .descricao {
+            color: #7b8794;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #263b52;
+            color: white;
+            text-align: left;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #edf0f4;
+            font-size: 14px;
+        }
+
+        tr:hover td {
+            background: #f8fafc;
+        }
+
+        .valor {
+            font-weight: bold;
+            color: #258354;
+        }
+
+        .total {
+            margin-top: 25px;
+            padding: 18px;
+            background: #f1f5f9;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 30px;
+            color: #8995a4;
+        }
+
+        .voltar {
+            display: inline-block;
+            margin-top: 25px;
+            text-decoration: none;
+            background: #263b52;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Relatório de acerto de contas</h1>
+
+        <p class="descricao">
+            Confira quanto cada pessoa deve pagar para outra.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Quem deve</th>
+                    <th>Deve para</th>
+                    <th>Valor</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for item in relatorio %}
+                <tr>
+                    <td>{{ item.quem_deve }}</td>
+
+                    <td>{{ item.quem_recebe }}</td>
+
+                    <td class="valor">
+                        R$ {{ "%.2f"|format(item.valor) }}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="3" class="vazio">
+                        Nenhum valor pendente para acertar.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+        <div class="total">
+            <span>Total de valores a pagar:</span>
+
+            <span>
+                R$ {{ "%.2f"|format(total) }}
+            </span>
+        </div>
+
+        <a href="{{ url_for('inicio') }}" class="voltar">
+            Voltar
+        </a>
+
+    </div>
+
+</body>
+</html>

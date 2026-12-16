@@ -1,1 +1,393 @@
-AQUIUIIUI
+
+<div class="cadastro">
+
+    <!-- ÁREA DE PESSOAS -->
+
+<section class="pessoas-card">
+
+    <div class="pessoas-topo">
+        <div>
+            <h2>Pessoas cadastradas</h2>
+            <p>Adicione quem participa das despesas.</p>
+        </div>
+
+        <span class="pessoas-total">
+            {{ pessoas|length }} pessoas
+        </span>
+    </div>
+
+    <form action="{{ url_for('cadastro.cadastrar_pessoa') }}"
+          method="POST"
+          class="pessoas-form">
+
+        <input
+            type="text"
+            name="nome_pessoa"
+            placeholder="Digite o nome da pessoa"
+            required
+        >
+
+        <button type="submit">
+            + Adicionar
+        </button>
+
+    </form>
+
+    <div class="pessoas-lista">
+
+        {% for pessoa in pessoas %}
+            <div class="pessoa-item">
+                <span class="pessoa-avatar">
+                    {{ pessoa.nome[0]|upper }}
+                </span>
+
+                <span class="pessoa-nome">
+                    {{ pessoa.nome }}
+                </span>
+
+               <form action="{{ url_for('cadastro.excluir_pessoa', id=pessoa.id) }}"
+      method="POST"
+      onsubmit="return confirm('Deseja realmente excluir esta pessoa?')">
+
+    <button type="submit" class="btn-excluir">
+        Excluir
+    </button>
+
+</form>
+            </div>
+        {% else %}
+            <p class="pessoas-vazio">
+                Nenhuma pessoa cadastrada.
+            </p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- CABEÇALHO DAS DESPESAS -->
+    <div class="cabecalho-cadastro">
+
+        <div>
+            <h2>Minhas despesas</h2>
+            <p>Gerencie e acompanhe suas despesas cadastradas.</p>
+        </div>
+
+        <button type="button"
+                class="btn-adicionar"
+                onclick="mostrarCadastro()">
+            <span>＋</span>
+            Nova despesa
+        </button>
+
+    </div>
+
+
+    <!-- TABELA DE DESPESAS -->
+    <div class="tabela-container">
+
+        <table class="tabela-despesas">
+
+            <thead>
+                <tr>
+                    <th>Nome da despesa</th>
+                    <th>Valor</th>
+                    <th>Pessoas envolvidas</th>
+                    <th>Quem pagou</th>
+                    <th class="coluna-acoes">Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <!-- CADASTRO DE NOVA DESPESA -->
+                <tr id="linha-cadastro"
+                    class="linha-formulario"
+                    hidden>
+
+                    <td>
+                        <form id="form-cadastro"
+                              action="{{ url_for('cadastro.cadastrar') }}"
+                              method="POST">
+                        </form>
+
+                        <input form="form-cadastro"
+                               type="text"
+                               name="nome"
+                               placeholder="Nome da despesa"
+                               required>
+                    </td>
+
+                    <td>
+                        <input form="form-cadastro"
+                               type="number"
+                               name="valor"
+                               step="0.01"
+                               min="0.01"
+                               placeholder="0,00"
+                               required>
+                    </td>
+
+                    <td>
+                        <select form="form-cadastro"
+                                name="pessoa_ids"
+                                multiple
+                                required
+                                class="select-pessoas">
+
+                            {% for pessoa in pessoas %}
+                                <option value="{{ pessoa.id }}">
+                                    {{ pessoa.nome }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+
+                        <small>Segure Ctrl para selecionar várias pessoas.</small>
+                    </td>
+
+                    <td>
+                        <select form="form-cadastro"
+                                name="pagador_id"
+                                required>
+
+                            <option value="">Selecione</option>
+
+                            {% for pessoa in pessoas %}
+                                <option value="{{ pessoa.id }}">
+                                    {{ pessoa.nome }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </td>
+
+                    <td class="acoes">
+
+                        <button form="form-cadastro"
+                                type="submit"
+                                class="btn-salvar">
+                            Salvar
+                        </button>
+
+                        <button type="button"
+                                class="btn-cancelar"
+                                onclick="mostrarCadastro()">
+                            Cancelar
+                        </button>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- LISTAGEM DAS DESPESAS -->
+                {% for despesa in despesas %}
+
+                {% set ids_selecionados = (despesa.pessoas_ids or '').split(',') %}
+
+                <tr id="visualizar-{{ despesa.id }}">
+
+                    <td>
+                        <span class="nome-despesa">
+                            {{ despesa.nome }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <span class="valor-despesa">
+                            R$ {{ "%.2f"|format(despesa.valor) }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="nomes-envolvidos">
+                            {{ despesa.pessoas_envolvidas or 'Não informado' }}
+                        </div>
+                    </td>
+
+                    <td>
+                        {% if despesa.pagador %}
+                            <span class="nome-pagador">
+                                {{ despesa.pagador }}
+                            </span>
+                        {% else %}
+                            <span class="nao-informado">Não informado</span>
+                        {% endif %}
+                    </td>
+
+                    <td class="acoes">
+
+                        <button type="button"
+                                class="btn-editar"
+                                onclick="editarDespesa({{ despesa.id }})">
+                            Editar
+                        </button>
+
+                        <form action="{{ url_for('cadastro.excluir', id=despesa.id) }}"
+                              method="POST"
+                              onsubmit="return confirm('Deseja excluir esta despesa?')">
+
+                            <button type="submit" class="btn-excluir">
+                                Excluir
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+                <!-- EDIÇÃO DA DESPESA -->
+                <tr id="editar-{{ despesa.id }}"
+                    class="linha-formulario"
+                    hidden>
+
+                    <td>
+                        <form id="form-editar-{{ despesa.id }}"
+                              action="{{ url_for('cadastro.editar', id=despesa.id) }}"
+                              method="POST">
+                        </form>
+
+                        <input form="form-editar-{{ despesa.id }}"
+                               type="text"
+                               name="nome"
+                               value="{{ despesa.nome }}"
+                               required>
+                    </td>
+
+                    <td>
+                        <input form="form-editar-{{ despesa.id }}"
+                               type="number"
+                               name="valor"
+                               step="0.01"
+                               min="0.01"
+                               value="{{ despesa.valor }}"
+                               required>
+                    </td>
+
+                    <td>
+                        <select form="form-editar-{{ despesa.id }}"
+                                name="pessoa_ids"
+                                multiple
+                                required
+                                class="select-pessoas">
+
+                            {% for pessoa in pessoas %}
+                                <option value="{{ pessoa.id }}"
+                                    {% if pessoa.id|string in ids_selecionados %}selected{% endif %}>
+                                    {{ pessoa.nome }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </td>
+
+                    <td>
+                        <select form="form-editar-{{ despesa.id }}"
+                                name="pagador_id"
+                                required>
+
+                            <option value="">Selecione</option>
+
+                            {% for pessoa in pessoas %}
+                                <option value="{{ pessoa.id }}"
+                                    {% if despesa.pagador_id == pessoa.id %}selected{% endif %}>
+                                    {{ pessoa.nome }}
+                                </option>
+                            {% endfor %}
+
+                        </select>
+                    </td>
+
+                    <td class="acoes">
+
+                        <button form="form-editar-{{ despesa.id }}"
+                                type="submit"
+                                class="btn-salvar">
+                            Salvar
+                        </button>
+
+                        <button type="button"
+                                class="btn-cancelar"
+                                onclick="editarDespesa({{ despesa.id }})">
+                            Cancelar
+                        </button>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="sem-despesas">
+                        <div class="icone-vazio">📋</div>
+                        <strong>Nenhuma despesa cadastrada</strong>
+                        <p>Comece adicionando sua primeira despesa.</p>
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- BOTÕES DE EXCEL -->
+<div class="acoes-excel">
+
+    <!-- Baixar planilha -->
+    <a href="{{ url_for('cadastro.baixar_excel') }}"
+       class="btn-baixar-excel">
+        ↓ Baixar Excel
+    </a>
+
+    <!-- Carregar planilha -->
+    <form action="{{ url_for('cadastro.carregar_excel') }}"
+          method="POST"
+          enctype="multipart/form-data"
+          class="form-carregar-excel">
+
+        <label for="arquivo-excel" class="btn-carregar-excel">
+            ↑ Carregar Excel
+        </label>
+
+        <input
+            type="file"
+            id="arquivo-excel"
+            name="arquivo"
+            accept=".xlsx"
+            required
+            onchange="this.form.submit()"
+            hidden
+        >
+
+    </form>
+
+</div>
+
+
+<script>
+    function mostrarCadastro() {
+        const linha = document.getElementById("linha-cadastro");
+
+        linha.hidden = !linha.hidden;
+
+        if (!linha.hidden) {
+            linha.querySelector('input[name="nome"]').focus();
+        }
+    }
+
+    function editarDespesa(id) {
+        const linha = document.getElementById("editar-" + id);
+
+        linha.hidden = !linha.hidden;
+    }
+</script>

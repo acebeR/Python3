@@ -1,0 +1,436 @@
+
+/* Área principal */
+.cadastro {
+    width: 100%;
+    margin-top: 30px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e8edf3;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    box-sizing: border-box;
+}
+
+/* Cabeçalho */
+.cabecalho-cadastro {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.cabecalho-cadastro h2 {
+    margin: 0 0 7px;
+    color: #1e293b;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.cabecalho-cadastro p {
+    margin: 0;
+    color: #8491a3;
+    font-size: 14px;
+}
+
+/* Botão adicionar */
+.btn-adicionar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #16a36a;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-adicionar span {
+    font-size: 19px;
+    line-height: 14px;
+}
+
+.btn-adicionar:hover {
+    background: #128354;
+    transform: translateY(-1px);
+}
+
+/* Tabela */
+.tabela-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-despesas {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.tabela-despesas thead {
+    background: #f6f8fb;
+}
+
+.tabela-despesas th {
+    padding: 15px 18px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.tabela-despesas td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #edf0f4;
+    color: #334155;
+    font-size: 14px;
+}
+
+.tabela-despesas tbody tr:not(.linha-formulario):hover {
+    background: #f9fbfd;
+}
+
+.tabela-despesas tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.nome-despesa {
+    font-weight: 600;
+    color: #334155;
+}
+
+.valor-despesa {
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+}
+
+.coluna-acoes {
+    text-align: center;
+}
+
+.acoes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.acoes form {
+    margin: 0;
+}
+
+/* Botões de ação */
+.btn-editar,
+.btn-excluir,
+.btn-salvar,
+.btn-cancelar {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-editar {
+    background: #edf4ff;
+    color: #3475cc;
+}
+
+.btn-editar:hover {
+    background: #dceaff;
+}
+
+.btn-excluir {
+    background: #fff0f0;
+    color: #dc5555;
+}
+
+.btn-excluir:hover {
+    background: #ffe0e0;
+}
+
+.btn-salvar {
+    background: #16a36a;
+    color: white;
+}
+
+.btn-salvar:hover {
+    background: #128354;
+}
+
+.btn-cancelar {
+    background: #eef1f5;
+    color: #64748b;
+}
+
+.btn-cancelar:hover {
+    background: #e0e5eb;
+}
+
+/* Campos de cadastro e edição */
+.linha-formulario {
+    background: #f5fbf8;
+}
+
+.linha-formulario td {
+    padding: 12px;
+}
+
+.linha-formulario input {
+    width: 100%;
+    min-width: 100px;
+    padding: 11px 12px;
+    border: 1px solid #dce4eb;
+    border-radius: 7px;
+    background: white;
+    color: #334155;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.linha-formulario input:focus {
+    border-color: #16a36a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 106, 0.10);
+}
+
+/* Estado vazio */
+.sem-despesas {
+    padding: 45px 15px !important;
+    text-align: center;
+    color: #64748b !important;
+}
+
+.icone-vazio {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.sem-despesas strong {
+    display: block;
+    color: #334155;
+    font-size: 15px;
+}
+
+.sem-despesas p {
+    margin: 7px 0 0;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+    .cadastro {
+        padding: 18px;
+    }
+
+    .cabecalho-cadastro {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tabela-despesas th,
+    .tabela-despesas td {
+        padding: 12px 10px;
+    }
+
+    .acoes {
+        flex-wrap: wrap;
+    }
+}
+
+/* CADASTRO DE PESSOAS */
+
+.pessoas-card {
+    background: #ffffff;
+    border: 1px solid #e8edf2;
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 30px;
+}
+
+.pessoas-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.pessoas-topo h2 {
+    margin: 0;
+    color: #263548;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.pessoas-topo p {
+    margin: 5px 0 0;
+    color: #8995a4;
+    font-size: 13px;
+}
+
+.pessoas-total {
+    padding: 6px 11px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Formulário */
+
+.pessoas-form {
+    display: flex;
+    gap: 10px;
+    max-width: 550px;
+    margin-bottom: 20px;
+}
+
+.pessoas-form input {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dfe5eb;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    color: #334155;
+    box-sizing: border-box;
+}
+
+.pessoas-form input:focus {
+    border-color: #16a36a;
+}
+
+.pessoas-form button {
+    height: 42px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 8px;
+    background: #263b52;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pessoas-form button:hover {
+    background: #1b2d40;
+}
+
+/* Lista de pessoas */
+
+.pessoas-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 16px;
+    border-top: 1px solid #f0f2f5;
+}
+
+.pessoa-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 13px 7px 7px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 8px;
+}
+
+.pessoa-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    background: #e3f1e9;
+    color: #258354;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pessoa-nome {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.pessoas-vazio {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 550px) {
+    .pessoas-card {
+        padding: 17px;
+    }
+
+    .pessoas-form {
+        flex-direction: column;
+    }
+
+    .pessoas-form button {
+        width: 100%;
+    }
+}
+/* BOTÕES DE EXCEL */
+
+.acoes-excel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.btn-baixar-excel,
+.btn-carregar-excel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-baixar-excel {
+    background: #263b52;
+    color: white;
+}
+
+.btn-baixar-excel:hover {
+    background: #1b2d40;
+}
+
+.btn-carregar-excel {
+    background: #e5f4eb;
+    color: #258354;
+    border: 1px solid #cce8d7;
+}
+
+.btn-carregar-excel:hover {
+    background: #d4eddf;
+}
+
+.form-carregar-excel {
+    margin: 0;
+}

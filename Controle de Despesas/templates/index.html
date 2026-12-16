@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +14,7 @@
 
     <!-- CSS do cadastro -->
     <link rel="stylesheet"
-          href="{{ url_for('cadastro.static', filename='style.css') }}">
+          href="{{ url_for('cadastro.static', filename='style_cadastro.css') }}">
 </head>
 
 <body>
@@ -26,26 +27,18 @@
             Controle de despesas pessoais
         </p>
 
+        <!-- Botão do relatório -->
+        <a href="{{ url_for('relatorio.relatorio') }}" class="btn-relatorio">
+            Ver relatório de acerto de contas
+        </a>
+
         <div class="cards">
 
             <div class="card">
-                <h3>Receitas</h3>
-                <p class="valor receita">
-                    R$ {{ "%.2f"|format(receitas) }}
-                </p>
-            </div>
-
-            <div class="card">
                 <h3>Despesas</h3>
-                <p class="valor despesa">
-                    R$ {{ "%.2f"|format(despesas) }}
-                </p>
-            </div>
 
-            <div class="card">
-                <h3>Saldo disponível</h3>
-                <p class="valor saldo">
-                    R$ {{ "%.2f"|format(saldo) }}
+                <p class="valor despesa">
+                    R$ {{ "%.2f"|format(total_despesas) }}
                 </p>
             </div>
 
