@@ -12,3 +12,6 @@ Funcionalidades da primeira versão
 4. Consultar todas as movimentações.
 5. Calcular automaticamente o saldo.
 6. Excluir movimentações.
+
+
+Como executar o projeto:python app.py
