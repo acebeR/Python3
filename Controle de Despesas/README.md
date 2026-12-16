@@ -15,3 +15,5 @@ Funcionalidades da primeira versão
 
 
 Como executar o projeto:python app.py
+
+Proximo passo: Colocar testes com o uso do selenium.
