@@ -14,10 +14,12 @@ Funcionalidades da primeira versão
 6. Excluir movimentações.
 
 ---------- Projeto Rodando -----
-[<img src="./assets/demonstracao.gif" alt="Demonstração da aplicação" width="600">](https://github.com/acebeR/Python3/blob/main/Controle%20de%20Despesas/gifs/Projetinho.gif)
+<img width="400" height="225" alt="image" src="https://github.com/user-attachments/assets/40c39565-70dc-42a5-b624-de9aec392457" />
+
 
 ---------- Testes cim Selenium -----
-[<img src="./assets/demonstracao.gif" alt="Demonstração da aplicação" width="600">](https://github.com/acebeR/Python3/blob/main/Controle%20de%20Despesas/gifs/Selenium.gif)
+<img width="400" height="225" alt="image" src="https://github.com/user-attachments/assets/f4215c8b-cf56-4db5-a4bd-e8728d70f1bd" />
+
 
 
 Como executar o projeto:python app.py
