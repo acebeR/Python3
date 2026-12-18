@@ -13,6 +13,9 @@ Funcionalidades da primeira versão
 5. Calcular automaticamente o saldo.
 6. Excluir movimentações.
 
+---------- Projeto Rodando -----
+<img src="./assets/demonstracao.gif" alt="Demonstração da aplicação" width="600">
+
 
 Como executar o projeto:python app.py
 
